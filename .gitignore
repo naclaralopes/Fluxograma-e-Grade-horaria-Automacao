@@ -1,0 +1,16 @@
+# Sistemas Operacionais
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos temporários do Office/Excel
+~$*.xlsx
+~$*.xls
+
+# Backups pessoais exportados pelo usuário
+fluxograma_gaut_backup_*.json
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.log

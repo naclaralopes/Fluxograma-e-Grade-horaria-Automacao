@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluxograma GAUT — Engenharia de Controle e Automação (CEFET/RJ)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top App Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#gautGrad)" />
+          <path d="M8 11h6v4H8zM18 9h6v4h-6zM18 19h6v4h-6z" fill="#fff" opacity="0.95"/>
+          <path d="M14 13h2c1 0 1-2 2-2M14 13h2c1 0 1 8 2 8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="gautGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#4f46e5"/>
+              <stop offset="1" stop-color="#0ea5e9"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Fluxograma GAUT</h1>
+        <p id="header-subtitle">Engenharia de Controle e Automação • CEFET/RJ • Estrutura 2017/2 • 2026.2</p>
+      </div>
+    </div>
+
+    <div class="topbar-kpis" id="header-kpis">
+      <div class="kpi-pill" title="Disciplinas obrigatórias concluídas">
+        <span class="kpi-label">Obrigatórias</span>
+        <strong id="kpi-obrig">0 / 63</strong>
+      </div>
+      <div class="kpi-pill" title="Total de créditos concluídos (obrigatórias + optativas)">
+        <span class="kpi-label">Créditos Pagos</span>
+        <strong id="kpi-cred">0</strong>
+      </div>
+      <div class="kpi-pill" title="Carga horária de optativas concluídas (mínimo exigido: 90h)">
+        <span class="kpi-label">Optativas</span>
+        <strong id="kpi-opt">0 / 90h</strong>
+      </div>
+      <div class="kpi-pill kpi-accent" title="Turmas selecionadas para a grade 2026.2">
+        <span class="kpi-label">Grade 2026.2</span>
+        <strong id="kpi-grade">0 turmas</strong>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn-icon" id="btn-export" title="Exportar backup do seu progresso (.json)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Backup</span>
+      </button>
+      <button class="btn-icon" id="btn-import" title="Importar backup salvo (.json)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Importar</span>
+      </button>
+      <input type="file" id="file-import" accept=".json" hidden />
+      <button class="btn-icon" id="btn-theme" title="Alternar entre Modo Escuro (Preto) e Modo Claro" aria-label="Alternar tema">
+        <svg id="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <span id="theme-label">Modo Escuro</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="main-nav" role="tablist">
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-view="fluxograma" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="6" height="5" rx="1"/><rect x="15" y="3" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M9 5.5h6M12 5.5v13h3"/></svg>
+        Fluxograma do Curso
+      </button>
+      <button class="nav-tab" data-view="grade" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="22"/><line x1="15" y1="4" x2="15" y2="22"/></svg>
+        Monte sua Grade (2026.2)
+        <span class="tab-badge" id="badge-grade-count">0</span>
+      </button>
+      <button class="nav-tab" data-view="turmas" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        Turmas 2026.2 (278)
+      </button>
+      <button class="nav-tab" data-view="progresso" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        Progresso &amp; Estrutura
+      </button>
+    </div>
+    <div class="nav-progress-bar" title="Progresso nas obrigatórias">
+      <div class="nav-progress-fill" id="global-progress-fill" style="width: 0%"></div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="main-content">
+
+    <!-- ==================== VIEW 1: FLUXOGRAMA ==================== -->
+    <section id="view-fluxograma" class="view-section active">
+      <div class="toolbar">
+        <div class="toolbar-group search-group">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="flux-search" placeholder="Buscar matéria, código ou docente..." autocomplete="off" />
+          <button class="search-clear" id="flux-search-clear" title="Limpar busca" hidden>&times;</button>
+        </div>
+
+        <div class="toolbar-group filter-chips" id="flux-status-filters">
+          <button class="chip active" data-filter="all">Todas <span class="chip-count" id="cnt-all">75</span></button>
+          <button class="chip" data-filter="disponivel">Liberadas <span class="chip-count" id="cnt-disp">0</span></button>
+          <button class="chip" data-filter="pago">Já Paguei <span class="chip-count" id="cnt-pago">0</span></button>
+          <button class="chip" data-filter="cursando">Cursando <span class="chip-count" id="cnt-curs">0</span></button>
+          <button class="chip" data-filter="bloqueada">Bloqueadas <span class="chip-count" id="cnt-bloq">0</span></button>
+        </div>
+
+        <div class="toolbar-group toolbar-controls">
+          <label class="select-wrap" title="Modo de exibição das setas de pré-requisitos">
+            <span>Setas:</span>
+            <select id="arrow-mode">
+              <option value="focus" selected>Ao passar / focar</option>
+              <option value="all">Todas visíveis</option>
+              <option value="none">Ocultar</option>
+            </select>
+          </label>
+
+          <button class="btn-toggle" id="btn-quick-mode" title="Quando ativo, clicar no cartão alterna rapidamente entre A Fazer → Já Paguei → Cursando">
+            <span class="toggle-dot"></span>
+            Marcação Rápida
+          </button>
+
+          <button class="btn-toggle" id="btn-compact" title="Alternar visualização compacta para caber mais matérias na tela">
+            Compacto
+          </button>
+
+          <button class="btn-danger-outline btn-sm" id="btn-clear-flux" title="Desmarcar todas as matérias (voltar todas para A Fazer)">
+            Limpar seleções
+          </button>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend-bar">
+        <div class="legend-items">
+          <span class="legend-item"><i class="dot dot-pago"></i>Já Paguei</span>
+          <span class="legend-item"><i class="dot dot-cursando"></i>Cursando</span>
+          <span class="legend-item"><i class="dot dot-disponivel"></i>Liberada (pré-reqs OK)</span>
+          <span class="legend-item"><i class="dot dot-bloqueada"></i>Bloqueada</span>
+          <span class="legend-sep"></span>
+          <span class="legend-item"><i class="line-swatch line-pre"></i>Pré-requisito</span>
+          <span class="legend-item"><i class="line-swatch line-dep"></i>Desbloqueia</span>
+        </div>
+        <div class="legend-hint" id="legend-hint">
+          Passe o mouse em qualquer matéria para ver a cadeia de pré-requisitos • Clique para ver turmas 2026.2 e detalhes
+        </div>
+      </div>
+
+      <!-- Flowchart Scrollable Canvas -->
+      <div class="flowchart-viewport" id="flowchart-viewport">
+        <div class="flowchart-stage" id="flowchart-stage">
+          <svg class="flowchart-svg" id="flowchart-svg" aria-hidden="true">
+            <defs>
+              <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--arrow-muted)" />
+              </marker>
+              <marker id="arrow-pre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--arrow-pre)" />
+              </marker>
+              <marker id="arrow-dep" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--arrow-dep)" />
+              </marker>
+            </defs>
+            <g id="svg-edges-layer"></g>
+          </svg>
+
+          <!-- 10 Periods Columns -->
+          <div class="periods-grid" id="periods-grid"></div>
+
+          <!-- Optativas Section inside stage so arrows connect seamlessly! -->
+          <div class="optativas-section" id="optativas-section">
+            <div class="optativas-header">
+              <div>
+                <h2>Disciplinas Optativas — Oferta 2026.2 (12 matérias)</h2>
+                <p>Mínimo de 90h de optativas exigido pela Estrutura Curricular 2017/2. Obrigatórias de outras ênfases (Elétrica/Eletrônica/Telecom) também valem como optativas.</p>
+              </div>
+              <div class="opt-progress-box">
+                <span id="opt-hours-text">0h / 90h concluídas</span>
+                <div class="mini-bar"><div class="mini-bar-fill" id="opt-hours-bar" style="width: 0%"></div></div>
+              </div>
+            </div>
+            <div class="optativas-grid" id="optativas-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: GRADE SEMANAL ==================== -->
+    <section id="view-grade" class="view-section">
+      <div class="grade-header-cards">
+        <div class="stat-card">
+          <span class="stat-label">Turmas Selecionadas</span>
+          <strong class="stat-value" id="grade-stat-turmas">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Créditos Selecionados</span>
+          <strong class="stat-value" id="grade-stat-cred">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Carga Horária (h)</span>
+          <strong class="stat-value" id="grade-stat-ch">0h</strong>
+        </div>
+        <div class="stat-card" id="grade-stat-choque-card">
+          <span class="stat-label">Status de Choques</span>
+          <strong class="stat-value ok" id="grade-stat-choque">✅ Sem choques de horário</strong>
+        </div>
+        <div class="stat-card stat-actions">
+          <button class="btn-secondary" id="btn-go-turmas">+ Adicionar Turmas</button>
+          <button class="btn-danger-outline" id="btn-clear-grade">Limpar Grade</button>
+        </div>
+      </div>
+
+      <div class="grade-layout">
+        <div class="timetable-wrap">
+          <table class="timetable" id="timetable">
+            <thead>
+              <tr>
+                <th class="col-turno">Turno</th>
+                <th class="col-tempo">Tempo</th>
+                <th class="col-hora">Horário</th>
+                <th>SEG</th>
+                <th>TER</th>
+                <th>QUA</th>
+                <th>QUI</th>
+                <th>SEX</th>
+              </tr>
+            </thead>
+            <tbody id="timetable-body"></tbody>
+          </table>
+        </div>
+
+        <aside class="grade-sidebar">
+          <div class="panel-box">
+            <h3>Turmas na sua Grade (<span id="selected-list-count">0</span>)</h3>
+            <div id="selected-turmas-list" class="selected-turmas-list"></div>
+          </div>
+          <div class="panel-box note-box">
+            <h4>Observação</h4>
+            <p>Projeto Final I e II (sem horário fixo no DEPES) somam em Créditos e Carga Horária sem ocupar células na grade semanal.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: TURMAS 2026.2 ==================== -->
+    <section id="view-turmas" class="view-section">
+      <div class="toolbar toolbar-turmas">
+        <div class="toolbar-group search-group">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="turmas-search" placeholder="Buscar código, disciplina, docente, turma ou sala..." autocomplete="off" />
+        </div>
+        <div class="toolbar-group turmas-selects">
+          <select id="filter-periodo">
+            <option value="">Todos os períodos</option>
+          </select>
+          <select id="filter-tipo">
+            <option value="">Todos os tipos</option>
+            <option value="Obrigatória">Obrigatória</option>
+            <option value="Optativa">Optativa</option>
+          </select>
+          <select id="filter-curso">
+            <option value="">Todos os cursos</option>
+          </select>
+          <select id="filter-turno">
+            <option value="">Todos os turnos</option>
+          </select>
+          <select id="filter-conflito">
+            <option value="">Qualquer horário</option>
+            <option value="livre">✅ Apenas livres (sem choque)</option>
+            <option value="selecionada">✔ Apenas selecionadas</option>
+          </select>
+          <select id="filter-elegibilidade">
+            <option value="">Qualquer status</option>
+            <option value="liberada">🔓 Liberadas (A Fazer + pré-reqs OK)</option>
+            <option value="afazer">Apenas A Fazer</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="turmas-meta-bar">
+        <span id="turmas-count-label">Exibindo 278 turmas</span>
+        <button class="btn-link" id="btn-reset-turma-filters">Limpar filtros</button>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table" id="turmas-table">
+          <thead>
+            <tr>
+              <th style="width: 112px;">Grade</th>
+              <th style="width: 105px;">Horário</th>
+              <th style="width: 98px;">Status</th>
+              <th style="width: 96px;">Período</th>
+              <th style="width: 96px;">Código</th>
+              <th>Disciplina</th>
+              <th style="width: 58px;">Cr/CH</th>
+              <th style="width: 72px;">Curso</th>
+              <th style="width: 82px;">Turma</th>
+              <th style="width: 88px;">Turno</th>
+              <th>Horário Completo &amp; Sala</th>
+              <th>Docente(s)</th>
+            </tr>
+          </thead>
+          <tbody id="turmas-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: PROGRESSO & ESTRUTURA ==================== -->
+    <section id="view-progresso" class="view-section">
+      <div class="progress-summary-grid" id="progress-summary-grid"></div>
+
+      <div class="progress-layout">
+        <div class="panel-box">
+          <div class="panel-header-row">
+            <h3>Resumo por Período — Estrutura Curricular 2017/2</h3>
+            <button class="btn-danger-outline btn-sm" id="btn-reset-all">Resetar todo o progresso</button>
+          </div>
+          <div class="table-container compact-table">
+            <table class="data-table" id="period-summary-table">
+              <thead>
+                <tr>
+                  <th>Período</th>
+                  <th>Matérias</th>
+                  <th>Créditos</th>
+                  <th>CH (h)</th>
+                  <th>Turmas GAUT</th>
+                  <th>Outros Cursos</th>
+                  <th>Pagas</th>
+                  <th style="min-width: 170px;">Progresso</th>
+                </tr>
+              </thead>
+              <tbody id="period-summary-tbody"></tbody>
+              <tfoot id="period-summary-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-box notes-panel">
+          <h3>Notas Oficiais da Planilha</h3>
+          <ul id="official-notes-list" class="notes-list"></ul>
+          <hr class="divider" />
+          <h3>Ações Rápidas</h3>
+          <p class="muted-text">Use as ações abaixo para marcar blocos inteiros de períodos já concluídos ou exportar seus dados.</p>
+          <div class="quick-period-actions" id="quick-period-actions"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-over Subject Detail Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="subject-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-badges" id="drawer-badges"></div>
+        <h2 id="drawer-title">Disciplina</h2>
+      </div>
+      <button class="drawer-close" id="drawer-close" aria-label="Fechar painel">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="drawer-body">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
